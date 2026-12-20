@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1800px;height:1010px;background:#F7F6F2;font-family:Inter,sans-serif;color:#17202A;padding:40px 44px;position:relative}
+h1{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.sub{font-size:16px;color:#55606B;margin-top:6px}
+.main{display:grid;grid-template-columns:250px 1fr 300px;gap:18px;margin-top:22px}
+.col h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8A949E;font-weight:700;margin-bottom:8px}
+.store{background:#EFF8F2;border:1.5px solid #2E9E5B;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.store h4{font-size:15px;color:#1F6E40}
+.store p{font-size:12px;color:#3F5A48;margin-top:3px;line-height:1.35}
+.tab{display:flex;gap:8px;align-items:baseline;font-size:12.5px;padding:4px 0;border-top:1px dashed #BFDCC9}
+.tab:first-of-type{border-top:none}
+.tab b{min-width:118px;color:#1F6E40}
+.tab span{color:#3F5A48}
+.actor{background:#fff;border:1.5px solid #D8D6CF;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.actor h4{font-size:15px}.actor p{font-size:12px;color:#55606B;margin-top:3px;line-height:1.35}
+.lane{background:#fff;border:1.5px solid #D8D6CF;border-radius:14px;padding:12px 14px 12px;margin-bottom:12px}
+.lh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.lh h2{font-size:17px}
+.trig{font-size:12px;color:#155B69;background:#EEF7F8;border:1px solid #1F7A8C;border-radius:999px;padding:3px 10px;font-weight:600}
+.steps{display:flex;align-items:stretch;gap:0}
+.st{flex:1;border:1.2px solid #DDE3E6;border-radius:9px;padding:7px 8px;background:#FAFBFB;min-height:76px}
+.st .n{font-size:10.5px;font-weight:700;color:#1F7A8C;letter-spacing:.04em}
+.st h5{font-size:12.5px;line-height:1.2;margin-top:2px}
+.st p{font-size:11px;color:#55606B;margin-top:3px;line-height:1.3}
+.st .io{font-size:10.5px;color:#1F6E40;margin-top:4px;font-weight:600}
+.st.llm{background:#F4F1FF;border-color:#7A5AF8}.st.llm .n{color:#4B2FC9}.st.llm h5{color:#4B2FC9}
+.st.rule{background:#17202A;border-color:#17202A;color:#fff}.st.rule .n{color:#9FD8E2}.st.rule p{color:#C9CED3}.st.rule .io{color:#9FE0B5}
+.st.msg{background:#FFF6E5;border-color:#E0A32E}.st.msg .n{color:#8A5A00}
+.st.human{background:#fff;border-style:dashed;border-color:#9AA1A8}.st.human .n{color:#55606B}
+.ar{width:16px;flex:none;display:flex;align-items:center;justify-content:center;color:#9AA1A8;font-size:14px}
+.loop{border:1.5px dashed #1F7A8C;border-radius:11px;padding:6px;display:flex;gap:0;flex:6.2;position:relative;margin:0 2px}
+.loop .lab{position:absolute;top:-9px;left:10px;background:#fff;padding:0 6px;font-size:10.5px;color:#1F7A8C;font-weight:700}
+.note{font-size:11px;color:#55606B;margin-top:7px}
+.note b{color:#17202A}
+.rules{background:#17202A;color:#fff;border-radius:14px;padding:16px}
+.rules h3{color:#9FD8E2}
+.rules li{font-size:12.5px;line-height:1.4;margin:0 0 7px 16px;color:#E4E7EA}
+.rules li b{color:#fff}
+.llmbox{background:#F4F1FF;border:1.5px solid #7A5AF8;border-radius:14px;padding:14px;margin-top:12px}
+.llmbox h3{color:#4B2FC9}
+.llmbox p{font-size:12.5px;line-height:1.4;color:#3A2D7A;margin-bottom:6px}
+.legend{position:absolute;left:44px;bottom:26px;display:flex;gap:16px;font-size:12px;color:#55606B;align-items:center}
+.sw{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1.5px solid}
+.foot{position:absolute;right:44px;bottom:24px;font-size:15px;color:#8A949E;font-weight:600}
+</style></head><body>
+<h1>Digital twin for auditing ad creatives · architecture</h1>
+<div class="sub">Four flows in the orchestrator, one spreadsheet as the single source of truth, and the LLM called in only two places. Score and verdict are computed by fixed rules.</div>
+
+<div class="main">
+<div class="col">
+<h3>People</h3>
+<div class="actor"><h4>Criteria owner</h4><p>Explains their criteria in one session, rates examples and, every month, the control sample.</p></div>
+<div class="actor"><h4>Editing team</h4><p>Uploads new videos to the folder and runs the audit.</p></div>
+<h3 style="margin-top:14px">Data</h3>
+<div class="store"><h4>Video folder</h4><p>Cloud storage. Read only.</p></div>
+<div class="store"><h4>Spreadsheet (source of truth)</h4>
+<div class="tab"><b>Criteria</b><span>rules, type, weight, examples</span></div>
+<div class="tab"><b>Settings</b><span>version, threshold, target, model, alerts</span></div>
+<div class="tab"><b>Owner examples</b><span>their verdict per video</span></div>
+<div class="tab"><b>Proposed criteria</b><span>calibration output</span></div>
+<div class="tab"><b>Results</b><span>score, verdict, reason</span></div>
+<div class="tab"><b>Detail per rule</b><span>YES/PARTIAL/NO + second</span></div>
+<div class="tab"><b>Agreement</b><span>% vs. the owner</span></div>
+<div class="tab"><b>Monthly control</b><span>random sample to rate</span></div>
+</div>
+<div class="store" style="background:#FFF6E5;border-color:#E0A32E"><h4 style="color:#8A5A00">Messaging</h4><p style="color:#6B5320">Telegram: summary of every run and of the monthly control.</p></div>
+</div>
+
+<div class="col">
+<h3>Orchestrator flows</h3>
+
+<div class="lane"><div class="lh"><h2>A · Calibration: from conversation to criteria</h2><span class="trig">Trigger: form with the transcript · once per version</span></div>
+<div class="steps">
+<div class="st"><div class="n">A1</div><h5>Read transcript</h5><p>Pasted text or .txt/.vtt/.srt file</p></div><div class="ar">→</div>
+<div class="st"><div class="n">A2</div><h5>Build request</h5><p>Fixed instructions + schema: rules[], examples[], questions[]</p></div><div class="ar">→</div>
+<div class="st llm"><div class="n">A3 · LLM call 1</div><h5>Writes the criteria</h5><p>Verifiable rules, each with the verbatim quote it comes from</p></div><div class="ar">→</div>
+<div class="st"><div class="n">A4</div><h5>Write proposal</h5><p>Does not touch the live criteria</p><div class="io">✎ Proposed criteria</div></div><div class="ar">→</div>
+<div class="st human"><div class="n">A5 · person</div><h5>Review and approve</h5><p>Copied to Criteria; criteria_version goes up</p><div class="io">✎ Criteria · Settings</div></div>
+</div></div>
+
+<div class="lane"><div class="lh"><h2>B · Audit: every video against the criteria</h2><span class="trig">Trigger: "Run audit" form</span></div>
+<div class="steps">
+<div class="st" style="flex:1.05"><div class="n">B1</div><h5>Read criteria</h5><p>Active rules, settings, examples and what was already evaluated</p><div class="io">⇠ Criteria · Settings · Examples · Results</div></div><div class="ar">→</div>
+<div class="st" style="flex:.95"><div class="n">B2</div><h5>List videos</h5><p>From the folder</p><div class="io">⇠ Folder</div></div><div class="ar">→</div>
+<div class="st" style="flex:1.1"><div class="n">B3</div><h5>Pick pending</h5><p>No result in this version. ERROR rows go back in.</p></div><div class="ar">→</div>
+<div class="loop"><span class="lab">↻ ONE VIDEO AT A TIME</span>
+<div class="st"><div class="n">B4</div><h5>Download</h5><p>up to 5 attempts</p><div class="io">⇠ Folder</div></div><div class="ar">→</div>
+<div class="st"><div class="n">B5</div><h5>Upload to LLM</h5><p>Wait until ready (every 5 s, max 10 min)</p></div><div class="ar">→</div>
+<div class="st llm" style="flex:1.5"><div class="n">B6 · LLM call 2</div><h5>Evaluate the video</h5><p>1 request = 1 video, clean context, temperature 0. One required field per rule: YES / PARTIAL / NO + exact second.</p></div><div class="ar">→</div>
+<div class="st rule" style="flex:1.2"><div class="n">B7 · fixed rules</div><h5>Validate and score</h5><p>Score 0-100 and verdict (see rules)</p></div><div class="ar">→</div>
+<div class="st"><div class="n">B8</div><h5>Save</h5><p>One row per video and per rule</p><div class="io">✎ Results · Detail</div></div><div class="ar">→</div>
+<div class="st"><div class="n">B9</div><h5>Delete from LLM</h5><p>No copy is kept</p></div>
+</div><div class="ar">→</div>
+<div class="st msg" style="flex:1"><div class="n">B10 · when done</div><h5>Alert</h5><p>GOOD, BAD, ERROR, agreement and top failing rules</p><div class="io" style="color:#8A5A00">➜ Telegram</div></div>
+</div>
+<div class="note"><b>Agreement:</b> the spreadsheet compares the twin's verdict with the owner's, using only the latest result per video and version. <b>Target 90%</b>: only then is the back catalog run.</div>
+</div>
+
+<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:12px">
+<div class="lane" style="margin-bottom:0"><div class="lh"><h2>C · Monthly control</h2><span class="trig">Trigger: 1st of every month, 9 am</span></div>
+<div class="steps">
+<div class="st"><div class="n">C1</div><h5>Read</h5><p>Results, controls and settings</p><div class="io">⇠ Results · Control</div></div><div class="ar">→</div>
+<div class="st rule"><div class="n">C2 · fixed rules</div><h5>Pick 10 at random</h5><p>Last 30 days, no ERROR, never controlled. Scores the previous control.</p></div><div class="ar">→</div>
+<div class="st"><div class="n">C3</div><h5>Save</h5><p>Ready to rate</p><div class="io">✎ Monthly control</div></div><div class="ar">→</div>
+<div class="st msg"><div class="n">C4</div><h5>Alert</h5><p>"Rate these 10" + warning if last month fell below target</p></div><div class="ar">→</div>
+<div class="st human"><div class="n">C5 · person</div><h5>Rates</h5><p>GOOD or BAD, without seeing the twin's verdict</p></div>
+</div></div>
+<div class="lane" style="margin-bottom:0"><div class="lh"><h2>D · Dashboard</h2><span class="trig">Trigger: open the link</span></div>
+<div class="steps">
+<div class="st"><div class="n">D1</div><h5>Read spreadsheet</h5><p>On every visit, no copies</p><div class="io">⇠ all tabs</div></div><div class="ar">→</div>
+<div class="st rule"><div class="n">D2 · calculation</div><h5>Metrics</h5><p>Agreement by version, failures per rule, scores, controls</p></div><div class="ar">→</div>
+<div class="st"><div class="n">D3</div><h5>Page</h5><p>Filterable by criteria version</p></div>
+</div></div>
+</div>
+</div>
+
+<div class="col">
+<h3>Fixed rules (no LLM)</h3>
+<div class="rules"><ul>
+<li><b>Points per rule:</b> YES = 1 · PARTIAL = 0.5 · NO = 0</li>
+<li><b>Score</b> = Σ(weight × points) / Σ weight × 100</li>
+<li><b>BAD</b> if any Mandatory rule is not YES</li>
+<li><b>GOOD</b> if no Mandatory rule fails and score ≥ threshold (70)</li>
+<li>Rule with no answer: counts as NO and is flagged</li>
+<li>Video that could not be processed: <b>ERROR</b>, no score; retried automatically on the next run</li>
+<li>Every result stores the <b>criteria version</b> and the model used</li>
+<li><b>Agreement</b> = videos where twin and owner say the same / videos rated by the owner</li>
+<li>Monthly control below target: alert to review the criteria</li>
+</ul></div>
+<div class="llmbox"><h3>Where the LLM is called</h3>
+<p><b>Only in two steps.</b> A3: turns the conversation into rules (once per version). B6: watches one video and answers rule by rule (once per video).</p>
+<p>It never sets the score or the verdict, never sees two videos together, and receives the full criteria in every request.</p>
+<p>The model is a spreadsheet setting: it can be swapped without touching the criteria.</p></div>
+<div class="actor" style="margin-top:12px"><h4>Why it doesn't "forget rules"</h4><p>The problem shows up when a single chat evaluates 15 or 20 videos in a row. Here every video is a fresh request with the full criteria, and the answer is invalid if any rule is missing.</p></div>
+</div>
+</div>
+
+<div class="legend">
+<span><span class="sw" style="background:#F4F1FF;border-color:#7A5AF8"></span>LLM call</span>
+<span><span class="sw" style="background:#17202A;border-color:#17202A"></span>Fixed rules / calculation</span>
+<span><span class="sw" style="background:#FAFBFB;border-color:#DDE3E6"></span>Orchestrator step</span>
+<span><span class="sw" style="background:#FFF6E5;border-color:#E0A32E"></span>Alert</span>
+<span><span class="sw" style="background:#fff;border-color:#9AA1A8;border-style:dashed"></span>Person</span>
+<span style="margin-left:8px">⇠ reads · ✎ writes</span>
+</div>
+<div class="foot">ai-q.fit</div>
+</body></html>

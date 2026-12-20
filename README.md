@@ -39,6 +39,7 @@ Los flujos del orquestador no están en este repo: viven solo en el orquestador.
 ```
 docs/arquitectura.png    gráfico de arquitectura detallado (1800 × 1010): cuándo se llama cada paso, dónde interviene el LLM, reglas fijas
 docs/arquitectura.html   fuente del gráfico
+docs/arquitectura-en.png el mismo gráfico en inglés (fuente: docs/arquitectura-en.html)
 docs/manual.md           manual de uso: calibrar, auditar, medir, control mensual, avisos y dashboard
 scripts/videos_prueba.py genera 4 avisos sintéticos de una marca ficticia para probar
 ```
