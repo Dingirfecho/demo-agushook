@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;background:#F7F6F2;font-family:Inter,sans-serif;color:#17202A;padding:56px 64px;position:relative}
+h1{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.sub{font-size:22px;color:#55606B;margin-top:12px}
+.lane{display:flex;align-items:center;margin-top:30px}
+.tag{width:170px;flex:none;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#55606B;line-height:1.3}
+.tag b{display:block;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#8A949E;margin-top:4px}
+.row{display:flex;align-items:center;flex:1}
+.box{background:#fff;border:1.5px solid #D8D6CF;border-radius:14px;padding:16px 18px;flex:1;min-height:104px;display:flex;flex-direction:column;justify-content:center}
+.box h3{font-size:19px;font-weight:700;line-height:1.2}
+.box p{font-size:15px;color:#55606B;margin-top:6px;line-height:1.35}
+.box.llm{border-color:#7A5AF8;background:#F4F1FF}
+.box.llm h3{color:#4B2FC9}
+.box.orq{border-color:#1F7A8C;background:#EEF7F8}
+.box.orq h3{color:#155B69}
+.box.rule{border-color:#17202A;background:#17202A;color:#fff}
+.box.rule p{color:#C9CED3}
+.box.sheet{border-color:#2E9E5B;background:#EFF8F2}
+.box.sheet h3{color:#1F6E40}
+.arr{width:34px;flex:none;text-align:center;font-size:24px;color:#9AA1A8}
+.keys{display:flex;gap:16px;margin-top:34px}
+.key{flex:1;border-top:3px solid #17202A;padding-top:12px}
+.key h4{font-size:18px;font-weight:700}
+.key p{font-size:15px;color:#55606B;margin-top:4px;line-height:1.35}
+.loop{font-size:15px;color:#1F6E40;font-weight:600;margin:10px 0 0 170px}
+.foot{position:absolute;right:64px;bottom:34px;font-size:16px;color:#8A949E;font-weight:600}
+.legend{position:absolute;left:64px;bottom:34px;font-size:14px;color:#8A949E;display:flex;gap:18px;align-items:center}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style></head><body>
+<h1>Un gemelo digital que no se olvida reglas en el video 15</h1>
+<div class="sub">El criterio del dueño de marketing, escrito una vez y aplicado igual a cada uno de los 400 creativos del mes.</div>
+
+<div class="lane"><div class="tag">1 · Calibrar<b>una sesión de 1 a 2 h</b></div>
+<div class="row">
+<div class="box"><h3>Sesión con el dueño</h3><p>Revisa 15 a 20 videos y explica por qué sale cada uno</p></div><div class="arr">→</div>
+<div class="box llm"><h3>LLM propone el criterio</h3><p>Reglas verificables, cada una con la cita textual de la sesión</p></div><div class="arr">→</div>
+<div class="box sheet"><h3>Criterio en una planilla</h3><p>Obligatorias y que suman puntos, con peso y versión (v1, v2…)</p></div>
+</div></div>
+
+<div class="lane"><div class="tag">2 · Auditar<b>cada corrida</b></div>
+<div class="row">
+<div class="box"><h3>Carpeta de videos</h3><p>Se sueltan los creativos nuevos</p></div><div class="arr">→</div>
+<div class="box orq"><h3>Orquestador</h3><p>Un video por pedido, con contexto limpio y el criterio completo</p></div><div class="arr">→</div>
+<div class="box llm"><h3>LLM mira el video</h3><p>SI, PARCIAL o NO en todas las reglas, con el segundo exacto</p></div><div class="arr">→</div>
+<div class="box rule"><h3>Reglas fijas</h3><p>Calculan nota y veredicto. Falla una obligatoria: MALO</p></div>
+</div></div>
+
+<div class="lane"><div class="tag">3 · Medir<b>hasta llegar al 90%</b></div>
+<div class="row">
+<div class="box sheet"><h3>Resultados y detalle</h3><p>Nota, motivo y evidencia por regla, por video</p></div><div class="arr">→</div>
+<div class="box"><h3>% de coincidencia</h3><p>Veredicto del gemelo contra el del dueño, por versión del criterio</p></div><div class="arr">→</div>
+<div class="box"><h3>Ajustar y versionar</h3><p>Se corrige la regla que no coincide y se vuelve a correr solo lo pendiente</p></div>
+</div></div>
+<div class="loop">↺ Cada ajuste es una versión nueva del criterio: se puede comparar v1 contra v2 con los mismos videos.</div>
+
+<div class="keys">
+<div class="key"><h4>El criterio no vive en el chat</h4><p>Está en una planilla. Cambiar de LLM no cambia el criterio.</p></div>
+<div class="key"><h4>Un video, un pedido</h4><p>Nada se acumula: el video 400 se evalúa igual que el 1.</p></div>
+<div class="key"><h4>No se puede saltear una regla</h4><p>La respuesta tiene un campo obligatorio por regla.</p></div>
+<div class="key"><h4>La nota no la pone el LLM</h4><p>El LLM aporta evidencia; el veredicto sale de reglas fijas.</p></div>
+</div>
+
+<div class="legend"><span><span class="dot" style="background:#7A5AF8"></span>LLM</span><span><span class="dot" style="background:#1F7A8C"></span>Orquestador</span><span><span class="dot" style="background:#2E9E5B"></span>Planilla</span><span><span class="dot" style="background:#17202A"></span>Reglas fijas</span></div>
+<div class="foot">ai-q.fit</div>
+</body></html>
