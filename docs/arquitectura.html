@@ -2,67 +2,152 @@
 <html lang="es"><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1600px;height:900px;background:#F7F6F2;font-family:Inter,sans-serif;color:#17202A;padding:56px 64px;position:relative}
-h1{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.sub{font-size:22px;color:#55606B;margin-top:12px}
-.lane{display:flex;align-items:center;margin-top:30px}
-.tag{width:170px;flex:none;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#55606B;line-height:1.3}
-.tag b{display:block;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#8A949E;margin-top:4px}
-.row{display:flex;align-items:center;flex:1}
-.box{background:#fff;border:1.5px solid #D8D6CF;border-radius:14px;padding:16px 18px;flex:1;min-height:104px;display:flex;flex-direction:column;justify-content:center}
-.box h3{font-size:19px;font-weight:700;line-height:1.2}
-.box p{font-size:15px;color:#55606B;margin-top:6px;line-height:1.35}
-.box.llm{border-color:#7A5AF8;background:#F4F1FF}
-.box.llm h3{color:#4B2FC9}
-.box.orq{border-color:#1F7A8C;background:#EEF7F8}
-.box.orq h3{color:#155B69}
-.box.rule{border-color:#17202A;background:#17202A;color:#fff}
-.box.rule p{color:#C9CED3}
-.box.sheet{border-color:#2E9E5B;background:#EFF8F2}
-.box.sheet h3{color:#1F6E40}
-.arr{width:34px;flex:none;text-align:center;font-size:24px;color:#9AA1A8}
-.keys{display:flex;gap:16px;margin-top:34px}
-.key{flex:1;border-top:3px solid #17202A;padding-top:12px}
-.key h4{font-size:18px;font-weight:700}
-.key p{font-size:15px;color:#55606B;margin-top:4px;line-height:1.35}
-.loop{font-size:15px;color:#1F6E40;font-weight:600;margin:10px 0 0 170px}
-.foot{position:absolute;right:64px;bottom:34px;font-size:16px;color:#8A949E;font-weight:600}
-.legend{position:absolute;left:64px;bottom:34px;font-size:14px;color:#8A949E;display:flex;gap:18px;align-items:center}
-.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+body{width:1800px;height:1010px;background:#F7F6F2;font-family:Inter,sans-serif;color:#17202A;padding:40px 44px;position:relative}
+h1{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.sub{font-size:16px;color:#55606B;margin-top:6px}
+.main{display:grid;grid-template-columns:250px 1fr 300px;gap:18px;margin-top:22px}
+.col h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8A949E;font-weight:700;margin-bottom:8px}
+.store{background:#EFF8F2;border:1.5px solid #2E9E5B;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.store h4{font-size:15px;color:#1F6E40}
+.store p{font-size:12px;color:#3F5A48;margin-top:3px;line-height:1.35}
+.tab{display:flex;gap:8px;align-items:baseline;font-size:12.5px;padding:4px 0;border-top:1px dashed #BFDCC9}
+.tab:first-of-type{border-top:none}
+.tab b{min-width:118px;color:#1F6E40}
+.tab span{color:#3F5A48}
+.actor{background:#fff;border:1.5px solid #D8D6CF;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.actor h4{font-size:15px}.actor p{font-size:12px;color:#55606B;margin-top:3px;line-height:1.35}
+.lane{background:#fff;border:1.5px solid #D8D6CF;border-radius:14px;padding:12px 14px 12px;margin-bottom:12px}
+.lh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.lh h2{font-size:17px}
+.trig{font-size:12px;color:#155B69;background:#EEF7F8;border:1px solid #1F7A8C;border-radius:999px;padding:3px 10px;font-weight:600}
+.steps{display:flex;align-items:stretch;gap:0}
+.st{flex:1;border:1.2px solid #DDE3E6;border-radius:9px;padding:7px 8px;background:#FAFBFB;min-height:76px}
+.st .n{font-size:10.5px;font-weight:700;color:#1F7A8C;letter-spacing:.04em}
+.st h5{font-size:12.5px;line-height:1.2;margin-top:2px}
+.st p{font-size:11px;color:#55606B;margin-top:3px;line-height:1.3}
+.st .io{font-size:10.5px;color:#1F6E40;margin-top:4px;font-weight:600}
+.st.llm{background:#F4F1FF;border-color:#7A5AF8}.st.llm .n{color:#4B2FC9}.st.llm h5{color:#4B2FC9}
+.st.rule{background:#17202A;border-color:#17202A;color:#fff}.st.rule .n{color:#9FD8E2}.st.rule p{color:#C9CED3}.st.rule .io{color:#9FE0B5}
+.st.msg{background:#FFF6E5;border-color:#E0A32E}.st.msg .n{color:#8A5A00}
+.st.human{background:#fff;border-style:dashed;border-color:#9AA1A8}.st.human .n{color:#55606B}
+.ar{width:16px;flex:none;display:flex;align-items:center;justify-content:center;color:#9AA1A8;font-size:14px}
+.loop{border:1.5px dashed #1F7A8C;border-radius:11px;padding:6px;display:flex;gap:0;flex:6.2;position:relative;margin:0 2px}
+.loop .lab{position:absolute;top:-9px;left:10px;background:#fff;padding:0 6px;font-size:10.5px;color:#1F7A8C;font-weight:700}
+.note{font-size:11px;color:#55606B;margin-top:7px}
+.note b{color:#17202A}
+.rules{background:#17202A;color:#fff;border-radius:14px;padding:16px}
+.rules h3{color:#9FD8E2}
+.rules li{font-size:12.5px;line-height:1.4;margin:0 0 7px 16px;color:#E4E7EA}
+.rules li b{color:#fff}
+.llmbox{background:#F4F1FF;border:1.5px solid #7A5AF8;border-radius:14px;padding:14px;margin-top:12px}
+.llmbox h3{color:#4B2FC9}
+.llmbox p{font-size:12.5px;line-height:1.4;color:#3A2D7A;margin-bottom:6px}
+.legend{position:absolute;left:44px;bottom:26px;display:flex;gap:16px;font-size:12px;color:#55606B;align-items:center}
+.sw{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1.5px solid}
+.foot{position:absolute;right:44px;bottom:24px;font-size:15px;color:#8A949E;font-weight:600}
 </style></head><body>
-<h1>Un gemelo digital que no se olvida reglas en el video 15</h1>
-<div class="sub">El criterio del dueño de marketing, escrito una vez y aplicado igual a cada uno de los 400 creativos del mes.</div>
+<h1>Gemelo digital para auditar creativos · arquitectura</h1>
+<div class="sub">Cuatro flujos en el orquestador, una planilla como única fuente de verdad, y el LLM llamado en solo dos lugares. La nota y el veredicto los calculan reglas fijas.</div>
 
-<div class="lane"><div class="tag">1 · Calibrar<b>una sesión de 1 a 2 h</b></div>
-<div class="row">
-<div class="box"><h3>Sesión con el dueño</h3><p>Revisa 15 a 20 videos y explica por qué sale cada uno</p></div><div class="arr">→</div>
-<div class="box llm"><h3>LLM propone el criterio</h3><p>Reglas verificables, cada una con la cita textual de la sesión</p></div><div class="arr">→</div>
-<div class="box sheet"><h3>Criterio en una planilla</h3><p>Obligatorias y que suman puntos, con peso y versión (v1, v2…)</p></div>
-</div></div>
-
-<div class="lane"><div class="tag">2 · Auditar<b>cada corrida</b></div>
-<div class="row">
-<div class="box"><h3>Carpeta de videos</h3><p>Se sueltan los creativos nuevos</p></div><div class="arr">→</div>
-<div class="box orq"><h3>Orquestador</h3><p>Un video por pedido, con contexto limpio y el criterio completo</p></div><div class="arr">→</div>
-<div class="box llm"><h3>LLM mira el video</h3><p>SI, PARCIAL o NO en todas las reglas, con el segundo exacto</p></div><div class="arr">→</div>
-<div class="box rule"><h3>Reglas fijas</h3><p>Calculan nota y veredicto. Falla una obligatoria: MALO</p></div>
-</div></div>
-
-<div class="lane"><div class="tag">3 · Medir<b>hasta llegar al 90%</b></div>
-<div class="row">
-<div class="box sheet"><h3>Resultados y detalle</h3><p>Nota, motivo y evidencia por regla, por video</p></div><div class="arr">→</div>
-<div class="box"><h3>% de coincidencia</h3><p>Veredicto del gemelo contra el del dueño, por versión del criterio</p></div><div class="arr">→</div>
-<div class="box"><h3>Ajustar y versionar</h3><p>Se corrige la regla que no coincide y se vuelve a correr solo lo pendiente</p></div>
-</div></div>
-<div class="loop">↺ Cada ajuste es una versión nueva del criterio: se puede comparar v1 contra v2 con los mismos videos.</div>
-
-<div class="keys">
-<div class="key"><h4>El criterio no vive en el chat</h4><p>Está en una planilla. Cambiar de LLM no cambia el criterio.</p></div>
-<div class="key"><h4>Un video, un pedido</h4><p>Nada se acumula: el video 400 se evalúa igual que el 1.</p></div>
-<div class="key"><h4>No se puede saltear una regla</h4><p>La respuesta tiene un campo obligatorio por regla.</p></div>
-<div class="key"><h4>La nota no la pone el LLM</h4><p>El LLM aporta evidencia; el veredicto sale de reglas fijas.</p></div>
+<div class="main">
+<!-- IZQUIERDA: personas y datos -->
+<div class="col">
+<h3>Personas</h3>
+<div class="actor"><h4>Dueño del criterio</h4><p>Explica su criterio en una sesión, califica ejemplos y, cada mes, el control.</p></div>
+<div class="actor"><h4>Equipo de edición</h4><p>Sube los videos nuevos a la carpeta y corre la auditoría.</p></div>
+<h3 style="margin-top:14px">Datos</h3>
+<div class="store"><h4>Carpeta de videos</h4><p>Almacenamiento en la nube. Solo se lee.</p></div>
+<div class="store"><h4>Planilla (fuente de verdad)</h4>
+<div class="tab"><b>Criterio</b><span>reglas, tipo, peso, ejemplos</span></div>
+<div class="tab"><b>Ajustes</b><span>versión, umbral, meta, modelo, avisos</span></div>
+<div class="tab"><b>Ejemplos del dueño</b><span>su veredicto por video</span></div>
+<div class="tab"><b>Criterio propuesto</b><span>salida de la calibración</span></div>
+<div class="tab"><b>Resultados</b><span>nota, veredicto, motivo</span></div>
+<div class="tab"><b>Detalle por criterio</b><span>SI/PARCIAL/NO + segundo</span></div>
+<div class="tab"><b>Coincidencia</b><span>% contra el dueño</span></div>
+<div class="tab"><b>Control mensual</b><span>muestra al azar a calificar</span></div>
+</div>
+<div class="store" style="background:#FFF6E5;border-color:#E0A32E"><h4 style="color:#8A5A00">Mensajería</h4><p style="color:#6B5320">Telegram: resumen de cada corrida y del control mensual.</p></div>
 </div>
 
-<div class="legend"><span><span class="dot" style="background:#7A5AF8"></span>LLM</span><span><span class="dot" style="background:#1F7A8C"></span>Orquestador</span><span><span class="dot" style="background:#2E9E5B"></span>Planilla</span><span><span class="dot" style="background:#17202A"></span>Reglas fijas</span></div>
+<!-- CENTRO: flujos -->
+<div class="col">
+<h3>Flujos del orquestador</h3>
+
+<div class="lane"><div class="lh"><h2>A · Calibración: de la charla al criterio</h2><span class="trig">Disparo: formulario con la transcripción · una vez por versión</span></div>
+<div class="steps">
+<div class="st"><div class="n">A1</div><h5>Leer transcripción</h5><p>Texto pegado o archivo .txt/.vtt/.srt</p></div><div class="ar">→</div>
+<div class="st"><div class="n">A2</div><h5>Armar pedido</h5><p>Instrucciones fijas + esquema: reglas[], ejemplos[], preguntas[]</p></div><div class="ar">→</div>
+<div class="st llm"><div class="n">A3 · LLM llamada 1</div><h5>Escribe el criterio</h5><p>Reglas verificables con la cita textual de donde salen</p></div><div class="ar">→</div>
+<div class="st"><div class="n">A4</div><h5>Escribir propuesta</h5><p>No toca el criterio vigente</p><div class="io">✎ Criterio propuesto</div></div><div class="ar">→</div>
+<div class="st human"><div class="n">A5 · persona</div><h5>Revisar y aprobar</h5><p>Se copia a Criterio y se sube version_criterio</p><div class="io">✎ Criterio · Ajustes</div></div>
+</div></div>
+
+<div class="lane"><div class="lh"><h2>B · Auditoría: cada video contra el criterio</h2><span class="trig">Disparo: formulario "Correr auditoría"</span></div>
+<div class="steps">
+<div class="st" style="flex:1.05"><div class="n">B1</div><h5>Leer criterio</h5><p>Reglas activas, ajustes, ejemplos y lo ya evaluado</p><div class="io">⇠ Criterio · Ajustes · Ejemplos · Resultados</div></div><div class="ar">→</div>
+<div class="st" style="flex:.95"><div class="n">B2</div><h5>Listar videos</h5><p>De la carpeta</p><div class="io">⇠ Carpeta</div></div><div class="ar">→</div>
+<div class="st" style="flex:1.1"><div class="n">B3</div><h5>Elegir pendientes</h5><p>Sin resultado en esta versión. Los ERROR vuelven a entrar.</p></div><div class="ar">→</div>
+<div class="loop"><span class="lab">↻ UN VIDEO POR VEZ</span>
+<div class="st"><div class="n">B4</div><h5>Descargar</h5><p>hasta 5 intentos</p><div class="io">⇠ Carpeta</div></div><div class="ar">→</div>
+<div class="st"><div class="n">B5</div><h5>Subir al LLM</h5><p>Esperar a que esté listo (cada 5 s, máx 10 min)</p></div><div class="ar">→</div>
+<div class="st llm" style="flex:1.5"><div class="n">B6 · LLM llamada 2</div><h5>Evaluar el video</h5><p>1 pedido = 1 video, contexto limpio, temperatura 0. Un campo obligatorio por regla: SI / PARCIAL / NO + segundo exacto.</p></div><div class="ar">→</div>
+<div class="st rule" style="flex:1.2"><div class="n">B7 · reglas fijas</div><h5>Validar y puntuar</h5><p>Nota 0-100 y veredicto (ver reglas)</p></div><div class="ar">→</div>
+<div class="st"><div class="n">B8</div><h5>Guardar</h5><p>Fila por video y por regla</p><div class="io">✎ Resultados · Detalle</div></div><div class="ar">→</div>
+<div class="st"><div class="n">B9</div><h5>Borrar del LLM</h5><p>No queda copia</p></div>
+</div><div class="ar">→</div>
+<div class="st msg" style="flex:1"><div class="n">B10 · al terminar</div><h5>Aviso</h5><p>BUENOS, MALOS, ERROR, coincidencia y lo que más falla</p><div class="io" style="color:#8A5A00">➜ Telegram</div></div>
+</div>
+<div class="note"><b>Coincidencia:</b> la planilla compara el veredicto del gemelo con el del dueño, usando solo el último resultado por video y versión. <b>Meta 90%</b>: recién ahí se corre el histórico.</div>
+</div>
+
+<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:12px">
+<div class="lane" style="margin-bottom:0"><div class="lh"><h2>C · Control mensual</h2><span class="trig">Disparo: el 1 de cada mes, 9 h</span></div>
+<div class="steps">
+<div class="st"><div class="n">C1</div><h5>Leer</h5><p>Resultados, controles y ajustes</p><div class="io">⇠ Resultados · Control</div></div><div class="ar">→</div>
+<div class="st rule"><div class="n">C2 · reglas fijas</div><h5>Elegir 10 al azar</h5><p>Últimos 30 días, sin ERROR, nunca controlados. Mide el control anterior.</p></div><div class="ar">→</div>
+<div class="st"><div class="n">C3</div><h5>Guardar</h5><p>Para calificar</p><div class="io">✎ Control mensual</div></div><div class="ar">→</div>
+<div class="st msg"><div class="n">C4</div><h5>Aviso</h5><p>"Calificá estos 10" + alerta si el mes anterior quedó bajo la meta</p></div><div class="ar">→</div>
+<div class="st human"><div class="n">C5 · persona</div><h5>Califica</h5><p>BUENO o MALO, sin ver al gemelo</p></div>
+</div></div>
+<div class="lane" style="margin-bottom:0"><div class="lh"><h2>D · Dashboard</h2><span class="trig">Disparo: abrir el link</span></div>
+<div class="steps">
+<div class="st"><div class="n">D1</div><h5>Leer planilla</h5><p>En cada visita, sin copias</p><div class="io">⇠ todas las pestañas</div></div><div class="ar">→</div>
+<div class="st rule"><div class="n">D2 · cálculo</div><h5>Indicadores</h5><p>Coincidencia por versión, fallas por regla, notas, controles</p></div><div class="ar">→</div>
+<div class="st"><div class="n">D3</div><h5>Página</h5><p>Filtrable por versión del criterio</p></div>
+</div></div>
+</div>
+</div>
+
+<!-- DERECHA: reglas y LLM -->
+<div class="col">
+<h3>Reglas fijas (sin LLM)</h3>
+<div class="rules"><ul>
+<li><b>Puntaje por regla:</b> SI = 1 · PARCIAL = 0,5 · NO = 0</li>
+<li><b>Nota</b> = Σ(peso × puntaje) / Σ peso × 100</li>
+<li><b>MALO</b> si cualquier regla Obligatoria no es SI</li>
+<li><b>BUENO</b> si no falla ninguna Obligatoria y la nota ≥ umbral (70)</li>
+<li>Regla sin respuesta: cuenta como NO y queda marcada</li>
+<li>Video que no se pudo procesar: <b>ERROR</b>, sin nota; se reintenta solo en la próxima corrida</li>
+<li>Cada resultado guarda la <b>versión del criterio</b> y el modelo usado</li>
+<li><b>Coincidencia</b> = videos donde gemelo y dueño dicen lo mismo / videos calificados por el dueño</li>
+<li>Control mensual bajo la meta: alerta para revisar el criterio</li>
+</ul></div>
+<div class="llmbox"><h3>Dónde se llama al LLM</h3>
+<p><b>Solo en dos pasos.</b> A3: convierte la charla en reglas (una vez por versión). B6: mira un video y responde regla por regla (una vez por video).</p>
+<p>Nunca pone la nota ni el veredicto, nunca ve dos videos juntos y el criterio le llega completo en cada pedido.</p>
+<p>El modelo es un ajuste de la planilla: se puede cambiar sin tocar el criterio.</p></div>
+<div class="actor" style="margin-top:12px"><h4>Por qué no "se olvida reglas"</h4><p>El problema aparece cuando un mismo chat evalúa 15 o 20 videos seguidos. Acá cada video es un pedido nuevo con el criterio entero, y la respuesta no es válida si falta una regla.</p></div>
+</div>
+</div>
+
+<div class="legend">
+<span><span class="sw" style="background:#F4F1FF;border-color:#7A5AF8"></span>Llamada al LLM</span>
+<span><span class="sw" style="background:#17202A;border-color:#17202A"></span>Reglas fijas / cálculo</span>
+<span><span class="sw" style="background:#FAFBFB;border-color:#DDE3E6"></span>Paso del orquestador</span>
+<span><span class="sw" style="background:#FFF6E5;border-color:#E0A32E"></span>Aviso</span>
+<span><span class="sw" style="background:#fff;border-color:#9AA1A8;border-style:dashed"></span>Persona</span>
+<span style="margin-left:8px">⇠ lee · ✎ escribe</span>
+</div>
 <div class="foot">ai-q.fit</div>
 </body></html>
