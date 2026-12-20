@@ -23,23 +23,25 @@ a cada video.
    del criterio usada, y se compara contra el veredicto del dueño hasta llegar a la
    meta (90%).
 
-## Las tres etapas
+## Las etapas
 
 | Etapa | Qué pasa |
 | --- | --- |
 | Calibrar | Sesión de 1 a 2 h con el dueño. La transcripción se convierte en reglas verificables, cada una con la cita textual de donde sale, más las preguntas abiertas. |
 | Auditar | Se sueltan los videos en una carpeta. El orquestador los pasa de a uno al LLM y guarda nota, veredicto y evidencia por regla en la planilla. |
 | Medir | La planilla calcula el % de coincidencia con el dueño. Si no llega a la meta, se ajusta la regla, se sube la versión y se vuelve a correr. |
+| Seguir | Cada mes el orquestador elige 10 videos al azar para que el dueño los juzgue (control mensual), avisa por Telegram al terminar cada corrida y un dashboard muestra notas, fallas por criterio y coincidencia. |
 
 Los flujos del orquestador no están en este repo: viven solo en el orquestador.
 
 ## Contenido
 
 ```
-docs/arquitectura.png    gráfico de la arquitectura (1600 × 900)
+docs/arquitectura.png    gráfico de arquitectura detallado (1800 × 1010): cuándo se llama cada paso, dónde interviene el LLM, reglas fijas
 docs/arquitectura.html   fuente del gráfico
+docs/manual.md           manual de uso: calibrar, auditar, medir, control mensual, avisos y dashboard
 scripts/videos_prueba.py genera 4 avisos sintéticos de una marca ficticia para probar
 ```
 
 Para regenerar el gráfico:
-`google-chrome --headless --window-size=1600,900 --screenshot=docs/arquitectura.png docs/arquitectura.html`
+`google-chrome --headless --window-size=1800,1010 --screenshot=docs/arquitectura.png docs/arquitectura.html`
